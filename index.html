@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+
+<title>RobloxGuest12 Repository</title>
+<meta name="description" content="iOS jailbreak packages by RobloxGuest12.">
+
+<style>
+:root {
+    --bg: #080d19;
+    --card: rgba(25, 37, 59, .72);
+    --border: rgba(153, 187, 230, .14);
+    --text: #f4f7ff;
+    --muted: #9bb1d2;
+    --cyan: #75e8ff;
+    --purple: #bba1ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 12% 0%, #1b3158 0%, transparent 43%),
+        radial-gradient(ellipse at 100% 10%, #24143d 0%, transparent 42%),
+        var(--bg);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    max-width: 930px;
+    width: calc(100% - 40px);
+    margin: auto;
+}
+
+header {
+    height: 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    color: white;
+}
+
+.brand span {
+    color: var(--cyan);
+}
+
+.header-note {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.hero {
+    padding: 68px 0 42px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #315675;
+    border-radius: 30px;
+    color: var(--cyan);
+    background: rgba(80, 180, 255, .08);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    max-width: 750px;
+    margin: 23px 0 17px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #8beaff, #b7a0ff);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.subtitle {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.count {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    color: white;
+    background: rgba(22, 34, 55, .8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search:focus {
+    border-color: var(--cyan);
+}
+
+.search::placeholder {
+    color: #8194b0;
+}
+
+.packages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.package {
+    padding: 21px;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: linear-gradient(
+        135deg,
+        rgba(29, 44, 70, .85),
+        rgba(17, 25, 42, .88)
+    );
+    transition: transform .2s, border-color .2s;
+}
+
+.package:hover {
+    transform: translateY(-3px);
+    border-color: rgba(117, 232, 255, .45);
+}
+
+.package-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.package-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.04);
+    font-size: 23px;
+}
+
+.category {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-transform: uppercase;
+}
+
+.package h3 {
+    font-size: 19px;
+    margin: 17px 0 7px;
+}
+
+.package p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 44px;
+    white-space: pre-line;
+}
+
+.metadata {
+    font-size: 11px;
+    color: #8da5c6;
+    margin: 12px 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #83eaff, #b9a0ff);
+    color: #10182b;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.btn.secondary {
+    color: white;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border);
+}
+
+.state {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+footer {
+    margin-top: 65px;
+    padding: 25px 0 35px;
+    border-top: 1px solid var(--border);
+    color: #8298b7;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    .packages {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 48px;
+    }
+
+    .header-note {
+        font-size: 8px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <a class="brand" href="./">
+        RobloxGuest<span>12</span>
+    </a>
+    <div class="header-note">SMALL PROJECTS · BIG SIDE QUESTS</div>
+</header>
+
+<main>
+<section class="hero">
+    <div class="eyebrow">● JAILBREAK PACKAGE REPOSITORY</div>
+
+    <h1>
+        Packages for your
+        <span class="gradient">iPhone.</span>
+    </h1>
+
+    <p class="subtitle">
+        A collection of jailbreak tweaks, experiments, and utilities
+        developed by RobloxGuest12. Browse the packages and discover
+        something new.
+    </p>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Explore packages</h2>
+        <span class="count" id="count">Loading...</span>
+    </div>
+
+    <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Search packages..."
+        aria-label="Search packages"
+    >
+
+    <div class="packages" id="packages">
+        <div class="state">Loading packages...</div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <span>© RobloxGuest12 · Independent projects</span>
+    <a href="https://robloxguest12.github.io/">
+        Main website ↗
+    </a>
+</footer>
+
+</div>
+
+<script>
+const container = document.getElementById("packages");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+let allPackages = [];
+
+function parsePackages(data) {
+    return data.trim().split(/\n\s*\n/).map(block => {
+        const fields = {};
+        let previous = "";
+
+        block.split("\n").forEach(line => {
+            if (/^\s/.test(line)) {
+                if (previous) {
+                    fields[previous] += "\n" + line.trim();
+                }
+                return;
+            }
+
+            const index = line.indexOf(":");
+            if (index < 0) return;
+
+            previous = line.slice(0, index);
+            fields[previous] = line.slice(index + 1).trim();
+        });
+
+        return fields;
+    }).filter(pkg => pkg.Package);
+}
+
+function escapeHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function renderPackages() {
+    const query = search.value.toLowerCase();
+
+    const filtered = allPackages.filter(pkg =>
+        [
+            pkg.Name,
+            pkg.Package,
+            pkg.Description,
+            pkg.Author,
+            pkg.Maintainer,
+            pkg.Version
+        ].join(" ").toLowerCase().includes(query)
+    );
+
+    count.textContent =
+        `${filtered.length} package${filtered.length === 1 ? "" : "s"}`;
+
+    if (!filtered.length) {
+        container.innerHTML =
+            '<div class="state">No packages found.</div>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(pkg => {
+        let download = "";
+
+        if (pkg.Filename) {
+            try {
+                const url = new URL(pkg.Filename, location.href);
+
+                if (url.origin === location.origin &&
+                    url.protocol === "https:") {
+                    download = url.href;
+                }
+            } catch (_) {}
+        }
+
+        const name = escapeHTML(pkg.Name || pkg.Package);
+        const description = escapeHTML(
+            pkg.Description || "No description available."
+        );
+        const author = escapeHTML(
+            pkg.Author || pkg.Maintainer || "Unknown developer"
+        );
+        const version = escapeHTML(pkg.Version || "Unknown");
+        const architecture = escapeHTML(pkg.Architecture || "Unknown");
+
+        const icon = (pkg.Name || "").toLowerCase().includes("literally nothing")
+            ? "∅" : "▦";
+
+        return `
+        <article class="package">
+            <div class="package-top">
+                <div class="package-icon">${icon}</div>
+                <span class="category">JAILBREAK PACKAGE</span>
+            </div>
+
+            <h3>${name}</h3>
+            <p>${description}</p>
+
+            <div class="metadata">
+                By ${author}<br>
+                Version ${version} · ${architecture}
+            </div>
+
+            <div class="actions">
+                ${download
+                    ? `<a class="btn" href="${escapeHTML(download)}">Download ↗</a>`
+                    : ""}
+                <a class="btn secondary"
+                   href="https://robloxguest12.github.io/">
+                   Developer ↗
+                </a>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+search.addEventListener("input", renderPackages);
+
+fetch("./Packages")
+    .then(response => {
+        if (!response.ok) throw new Error("Package index unavailable");
+        return response.text();
+    })
+    .then(data => {
+        allPackages = parsePackages(data);
+        renderPackages();
+    })
+    .catch(() => {
+        count.textContent = "Unavailable";
+        container.innerHTML = `
+            <div class="state">
+                Could not load Packages.<br>
+                Please check that the Packages file exists.
+            </div>`;
+    });
+</script>
+</body>
+</html>
