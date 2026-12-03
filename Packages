@@ -57,19 +57,19 @@ Description: A jailbreak tweak that literally does absolutely nothing.
 Name: Literally Nothing FR
 
 Package: com.robloxguest12.roundycorners
-Version: 1.0.0-1+debug
+Version: 1.0.0-2+debug
 Architecture: iphoneos-arm64
 Maintainer: RobloxGuest12
 Installed-Size: 208
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader (>= 2.2.3), firmware (>= 15.0), firmware (<< 17.0)
 Filename: debs/com.robloxguest12.roundycorners_1.0.0_iphoneos-arm64.deb
-Size: 20132
-MD5sum: 99e5952b2a9e0b478ff8c01dab03d6b3
-SHA1: 44bfee688563df2d686a5ebd1e6f2ad9794b4e03
-SHA256: 48509e1ffdf1e73b312c7287527e63fbc40efd49f4ec85964fecc35f5a9ad400
+Size: 20158
+MD5sum: 6875b6c689e10b9fcb50ec4e3ab7292b
+SHA1: c57590f989532321593f812066102f2ef2fd202c
+SHA256: 897fc4119791e4324563a25ff842c9415c6e6e1d83ee505e7edaa0f5fa620655
 Section: Tweaks
 Description: System-wide rounded screen corners with an adjustable radius, live updates and a Settings preference pane.
 Author: RobloxGuest12
-Icon: Resources/icon.png
+Icon: https://u.cubeupload.com/Roblox_Guest12/AppIcon3x.png
 Name: Roundy Corners
 
